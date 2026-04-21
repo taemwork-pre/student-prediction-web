@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-background text-text font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface/80 backdrop-blur-md border border-surface-light/50 rounded-xl;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent to-blue-400 bg-clip-text text-transparent;
+  }
+  
+  .btn-primary {
+    @apply px-6 py-3 bg-primary hover:bg-primary-light text-white font-medium rounded-lg transition-all duration-300 shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30;
+  }
+  
+  .btn-accent {
+    @apply px-6 py-3 bg-accent hover:bg-accent-dark text-background font-semibold rounded-lg transition-all duration-300 shadow-lg shadow-accent/25 hover:shadow-xl hover:shadow-accent/30;
+  }
+  
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-white mb-4;
+  }
+  
+  .section-subtitle {
+    @apply text-lg text-text-muted mb-8;
+  }
+  
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 text-text-muted hover:text-white hover:bg-surface-light/50 rounded-lg transition-all duration-200;
+  }
+  
+  .nav-link.active {
+    @apply text-accent bg-accent/10 border-r-2 border-accent;
+  }
+  
+  .metric-card {
+    @apply glass-card p-6 hover:bg-surface-light/30 transition-all duration-300;
+  }
+  
+  .metric-value {
+    @apply text-4xl font-bold gradient-text;
+  }
+  
+  .metric-label {
+    @apply text-sm text-text-muted mt-1;
+  }
+  
+  .code-block {
+    @apply bg-[#1e1e1e] rounded-lg overflow-hidden font-mono text-sm;
+  }
+  
+  .code-header {
+    @apply flex items-center justify-between px-4 py-2 bg-[#2d2d2d] border-b border-[#3d3d3d];
+  }
+  
+  .code-content {
+    @apply p-4 overflow-x-auto;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #334155 #1e293b;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #1e293b;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 3px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+  }
+}
+
+/* Prism.js custom theme */
+code[class*="language-"],
+pre[class*="language-"] {
+  color: #e2e8f0;
+  background: none;
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+  font-size: 14px;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.6;
+  tab-size: 4;
+  hyphens: none;
+}
+
+pre[class*="language-"] {
+  padding: 1.5em;
+  margin: 0;
+  overflow: auto;
+  border-radius: 0.5rem;
+  background: #1e1e1e;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #6a9955;
+}
+
+.token.punctuation {
+  color: #d4d4d4;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #b5cea8;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #ce9178;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: #d4d4d4;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #569cd6;
+}
+
+.token.function,
+.token.class-name {
+  color: #dcdcaa;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: #9cdcfe;
+}
