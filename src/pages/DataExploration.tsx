@@ -13,6 +13,7 @@ import {
   Filter
 } from 'lucide-react'
 import { featureDescriptions, datasetInfo } from '../data/modelResults'
+import { getImagePath } from '../utils/imageUtils'
 import { 
   BarChart, 
   Bar, 
@@ -44,29 +45,29 @@ const COLORS = ['#2dd4bf', '#3b82f6', '#8b5cf6', '#f59e0b', '#ef4444', '#10b981'
 
 // 前半部分图表数据
 const explorationImages = [
-  { id: '4.1', src: '/images/4.1.png', title: '族群分组频数分布', desc: '样本在不同族群分组间不完全均衡，group C最多，group A最少', category: 'distribution' },
-  { id: '4.2', src: '/images/4.2.png', title: '父母受教育程度分布', desc: '父母教育背景以 some college 和 high school 为主，高学历样本较少', category: 'distribution' },
-  { id: '4.3-1', src: '/images/4.3-1.png', title: '数学成绩分布', desc: '数学成绩呈近似正态分布，轻微左偏，平均分 67.81', category: 'distribution' },
-  { id: '4.3-2', src: '/images/4.3-2.png', title: '阅读成绩分布', desc: '阅读成绩分布较为对称，平均分 70.38，是三科中最高的', category: 'distribution' },
-  { id: '4.3-3', src: '/images/4.3-3.png', title: '写作成绩分布', desc: '写作成绩与阅读高度相关，平均分 69.14', category: 'distribution' },
-  { id: '4.3-4', src: '/images/4.3-4.png', title: '三科成绩综合分布', desc: '三门成绩的整体分布特征对比', category: 'distribution' },
-  { id: '5.0-1', src: '/images/5.0-1.png', title: '成绩相关性热力图', desc: '阅读与写作相关性最高，数学与其他两科也呈显著正相关', category: 'correlation' },
-  { id: '5.0-2', src: '/images/5.0-2.png', title: '成绩散点图矩阵', desc: '直观展示三科成绩之间的正相关关系', category: 'correlation' },
-  { id: '5.1-1', src: '/images/5.1-1.png', title: '不同群体成绩差异', desc: '性别、种族、父母教育背景等因素与成绩存在显著关联', category: 'comparison' },
-  { id: '5.1-2', src: '/images/5.1-2.png', title: '组间对比分析', desc: '参加考前准备课程的学生成绩显著高于未参加的学生', category: 'comparison' },
-  { id: '5.2-1', src: '/images/5.2-1.png', title: '父母教育水平与成绩', desc: '父母受教育程度越高，学生平均成绩越好，呈现明显梯度', category: 'comparison' },
-  { id: '5.2-2', src: '/images/5.2-2.png', title: '午餐类型与成绩关系', desc: '标准午餐学生成绩优于免费/减免午餐学生', category: 'comparison' },
-  { id: '5.2-3', src: '/images/5.2-3.png', title: '备考课程效果分析', desc: '完成备考课程的学生成绩有显著提升', category: 'comparison' },
-  { id: '5.3-1', src: '/images/5.3-1.png', title: '性别与成绩关系', desc: '男性数学成绩较高，女性阅读和写作成绩较好', category: 'comparison' },
-  { id: '5.3-2', src: '/images/5.3-2.png', title: '种族与成绩分析', desc: '不同族群分组间存在成绩差异', category: 'comparison' },
-  { id: '5.3-3', src: '/images/5.3-3.png', title: '多因素交互分析', desc: '多个背景因素对成绩的综合影响', category: 'comparison' },
-  { id: '5.4-1', src: '/images/5.4-1.png', title: '挂科率统计', desc: '各科挂科率及总体挂科情况统计', category: 'distribution' },
-  { id: '5.4-2', src: '/images/5.4-2.png', title: '高风险群体识别', desc: '基于多特征组合的高风险学生群体识别', category: 'comparison' },
-  { id: '5.5', src: '/images/5.5.png', title: '成绩箱线图对比', desc: '不同群体成绩分布的箱线图对比', category: 'comparison' },
-  { id: '5.6-1', src: '/images/5.6-1.png', title: 'PCA降维可视化', desc: '主成分分析降维后的数据分布', category: 'correlation' },
-  { id: '5.6-2', src: '/images/5.6-2.png', title: '聚类分析结果', desc: '基于成绩特征的学生群体聚类', category: 'correlation' },
-  { id: '5.7-1', src: '/images/5.7-1.png', title: '特征重要性排序', desc: '各特征对成绩预测的重要性排序', category: 'correlation' },
-  { id: '5.7-2', src: '/images/5.7-2.png', title: '相关系数矩阵', desc: '所有变量的相关系数矩阵热力图', category: 'correlation' },
+  { id: '4.1', src: getImagePath('/images/4.1.png'), title: '族群分组频数分布', desc: '样本在不同族群分组间不完全均衡，group C最多，group A最少', category: 'distribution' },
+  { id: '4.2', src: getImagePath('/images/4.2.png'), title: '父母受教育程度分布', desc: '父母教育背景以 some college 和 high school 为主，高学历样本较少', category: 'distribution' },
+  { id: '4.3-1', src: getImagePath('/images/4.3-1.png'), title: '数学成绩分布', desc: '数学成绩呈近似正态分布，轻微左偏，平均分 67.81', category: 'distribution' },
+  { id: '4.3-2', src: getImagePath('/images/4.3-2.png'), title: '阅读成绩分布', desc: '阅读成绩分布较为对称，平均分 70.38，是三科中最高的', category: 'distribution' },
+  { id: '4.3-3', src: getImagePath('/images/4.3-3.png'), title: '写作成绩分布', desc: '写作成绩与阅读高度相关，平均分 69.14', category: 'distribution' },
+  { id: '4.3-4', src: getImagePath('/images/4.3-4.png'), title: '三科成绩综合分布', desc: '三门成绩的整体分布特征对比', category: 'distribution' },
+  { id: '5.0-1', src: getImagePath('/images/5.0-1.png'), title: '成绩相关性热力图', desc: '阅读与写作相关性最高，数学与其他两科也呈显著正相关', category: 'correlation' },
+  { id: '5.0-2', src: getImagePath('/images/5.0-2.png'), title: '成绩散点图矩阵', desc: '直观展示三科成绩之间的正相关关系', category: 'correlation' },
+  { id: '5.1-1', src: getImagePath('/images/5.1-1.png'), title: '不同群体成绩差异', desc: '性别、种族、父母教育背景等因素与成绩存在显著关联', category: 'comparison' },
+  { id: '5.1-2', src: getImagePath('/images/5.1-2.png'), title: '组间对比分析', desc: '参加考前准备课程的学生成绩显著高于未参加的学生', category: 'comparison' },
+  { id: '5.2-1', src: getImagePath('/images/5.2-1.png'), title: '父母教育水平与成绩', desc: '父母受教育程度越高，学生平均成绩越好，呈现明显梯度', category: 'comparison' },
+  { id: '5.2-2', src: getImagePath('/images/5.2-2.png'), title: '午餐类型与成绩关系', desc: '标准午餐学生成绩优于免费/减免午餐学生', category: 'comparison' },
+  { id: '5.2-3', src: getImagePath('/images/5.2-3.png'), title: '备考课程效果分析', desc: '完成备考课程的学生成绩有显著提升', category: 'comparison' },
+  { id: '5.3-1', src: getImagePath('/images/5.3-1.png'), title: '性别与成绩关系', desc: '男性数学成绩较高，女性阅读和写作成绩较好', category: 'comparison' },
+  { id: '5.3-2', src: getImagePath('/images/5.3-2.png'), title: '种族与成绩分析', desc: '不同族群分组间存在成绩差异', category: 'comparison' },
+  { id: '5.3-3', src: getImagePath('/images/5.3-3.png'), title: '多因素交互分析', desc: '多个背景因素对成绩的综合影响', category: 'comparison' },
+  { id: '5.4-1', src: getImagePath('/images/5.4-1.png'), title: '挂科率统计', desc: '各科挂科率及总体挂科情况统计', category: 'distribution' },
+  { id: '5.4-2', src: getImagePath('/images/5.4-2.png'), title: '高风险群体识别', desc: '基于多特征组合的高风险学生群体识别', category: 'comparison' },
+  { id: '5.5', src: getImagePath('/images/5.5.png'), title: '成绩箱线图对比', desc: '不同群体成绩分布的箱线图对比', category: 'comparison' },
+  { id: '5.6-1', src: getImagePath('/images/5.6-1.png'), title: 'PCA降维可视化', desc: '主成分分析降维后的数据分布', category: 'correlation' },
+  { id: '5.6-2', src: getImagePath('/images/5.6-2.png'), title: '聚类分析结果', desc: '基于成绩特征的学生群体聚类', category: 'correlation' },
+  { id: '5.7-1', src: getImagePath('/images/5.7-1.png'), title: '特征重要性排序', desc: '各特征对成绩预测的重要性排序', category: 'correlation' },
+  { id: '5.7-2', src: getImagePath('/images/5.7-2.png'), title: '相关系数矩阵', desc: '所有变量的相关系数矩阵热力图', category: 'correlation' },
 ]
 
 export default function DataExploration() {

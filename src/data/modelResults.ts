@@ -1,3 +1,5 @@
+import { getImagePath } from '../utils/imageUtils'
+
 export interface ModelResult {
   name: string
   mae: number
@@ -451,13 +453,13 @@ for target in targets:
 
 // 图片资源路径
 export const visualizationImages = {
-  featureImportance: '/images/特征重要性可视化.png',
-  mathImportance: '/images/数学成绩各特征重要性.png',
-  readingImportance: '/images/阅读成绩各特征重要性.png',
-  writingImportance: '/images/写作成绩各特征重要性.png',
-  pcaClustering: '/images/PCA 降维后的学生群体聚类可视化.png',
-  shapGlobal: '/images/SHAP 全局特征影响（挂科预测）.png',
-  roiCurve: '/images/资源投入产出曲线（ROI）.png'
+  featureImportance: getImagePath('/images/特征重要性可视化.png'),
+  mathImportance: getImagePath('/images/数学成绩各特征重要性.png'),
+  readingImportance: getImagePath('/images/阅读成绩各特征重要性.png'),
+  writingImportance: getImagePath('/images/写作成绩各特征重要性.png'),
+  pcaClustering: getImagePath('/images/PCA 降维后的学生群体聚类可视化.png'),
+  shapGlobal: getImagePath('/images/SHAP 全局特征影响（挂科预测）.png'),
+  roiCurve: getImagePath('/images/资源投入产出曲线（ROI）.png')
 }
 
 // 探索性分析发现
