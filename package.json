@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:github": "GITHUB_PAGES=true tsc && vite build",
     "preview": "vite preview",
     "check": "tsc --noEmit"
   },
